@@ -329,6 +329,76 @@ def analyze_text_endpoint(req: AnalyzeTextRequest):
     }
 
 
+class PredictMlRequest(BaseModel):
+    text: str = ""
+    threshold: float = 0.50
+
+
+class DomainUrlRequest(BaseModel):
+    domain: str = ""
+    url: str = ""
+
+
+@app.post("/api/ml/predict")
+def predict_ml_endpoint(req: PredictMlRequest):
+    """
+    Inference endpoint used by the TRACE-AI Chrome Extension and ML workbench.
+    """
+    threshold = req.threshold or 0.50
+    result = evaluator.predict_custom_text(subject="", body=req.text, threshold=threshold)
+    prob = result.get("probabilities", {}).get("spam", 0.0) * 100
+    is_threat = prob >= (threshold * 100)
+    classification = (
+        "CRITICAL THREAT / PHISHING"
+        if prob >= 70
+        else ("SUSPICIOUS / SPAM" if prob >= 40 else "BENIGN / SAFE")
+    )
+
+    nlp = analyze_email_language(subject="", body=req.text, sender="")
+    detected_tokens = []
+    for cat_name, cat_data in nlp.get("categories", {}).items():
+        for m in cat_data.get("matches", []):
+            detected_tokens.append({"token": m, "weight": 2.0})
+
+    return {
+        "threat_probability": round(prob, 2),
+        "classification": classification,
+        "is_threat": is_threat,
+        "detected_threat_tokens": detected_tokens[:10],
+    }
+
+
+@app.post("/api/intelligence/analyze-domain-url")
+def analyze_domain_url_endpoint(req: DomainUrlRequest):
+    """
+    Homoglyph / typosquatting check used by the Chrome Extension.
+    """
+    target = (req.domain or req.url or "").strip()
+    if "://" in target:
+        target = target.split("://", 1)[1]
+    if "/" in target:
+        target = target.split("/", 1)[0]
+
+    known_brands = [
+        "microsoft.com",
+        "google.com",
+        "apple.com",
+        "amazon.com",
+        "paypal.com",
+        "netflix.com",
+        "chase.com",
+    ]
+    lookalike = analyze_lookalike_domain(target, known_brands)
+    is_suspicious = lookalike.get("is_lookalike", False)
+
+    return {
+        "is_suspicious": is_suspicious,
+        "risk_score": 85 if is_suspicious else 15,
+        "target_brand": lookalike.get("matched_brand", ""),
+        "similarity": lookalike.get("similarity", 0),
+    }
+
+
 # ============================================================
 # STATIC FRONTEND ROUTES
 # ============================================================

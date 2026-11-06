@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "routes": [
+    {
+      "src": "/api/ml/predict",
+      "dest": "/api/ml/predict.js"
+    },
+    {
+      "src": "/api/intelligence/analyze-domain-url",
+      "dest": "/api/intelligence/analyze-domain-url.js"
+    },
+    {
+      "src": "/api/evaluate",
+      "dest": "/api/evaluate.js"
+    },
+    {
+      "src": "/api/analyze-text",
+      "dest": "/api/analyze-text.js"
+    },
+    {
+      "src": "/api/info",
+      "dest": "/api/info.js"
+    },
+    {
+      "src": "/styles.css",
+      "dest": "/frontend/styles.css"
+    },
+    {
+      "src": "/app.js",
+      "dest": "/frontend/app.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/index.html"
+    }
+  ]
+}

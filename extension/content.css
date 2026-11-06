@@ -1,0 +1,608 @@
+/* ============================================================
+   TRACE-AI BROWSER EXTENSION • WEBMAIL CONTENT STYLES
+   Constructivist Bauhaus 1920s Design System
+   Left-Side Hanging Companion Dock (Non-Obscuring)
+   ============================================================ */
+
+:root {
+  --b-canvas: #F0F0F0;
+  --b-surface: #FFFFFF;
+  --b-black: #121212;
+  --b-white: #FFFFFF;
+  --b-muted: #E0E0E0;
+
+  /* Bauhaus Primaries */
+  --b-red: #D02020;
+  --b-blue: #1040C0;
+  --b-yellow: #F0C020;
+
+  /* Contextual Threat Semantics */
+  --b-threat-critical: #D02020;
+  --b-threat-scam: #F0C020;
+  --b-threat-safe: #1040C0;
+
+  --b-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --b-font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Bauhaus Hard Shadows */
+  --b-shadow-sm: 2px 2px 0px 0px #121212;
+  --b-shadow-md: 4px 4px 0px 0px #121212;
+  --b-shadow-lg: 6px 6px 0px 0px #121212;
+  --b-shadow-xl: 8px 8px 0px 0px #121212;
+}
+
+/* ============================================================
+   1. LEFT-SIDE HANGING COMPANION DOCK
+   Positioned along the left screen edge (gutter / nav margin)
+   Never covers the central email reading pane
+   ============================================================ */
+
+.trace-ai-companion-dock {
+  position: fixed !important;
+  left: 0 !important;
+  top: 30% !important;
+  z-index: 2147483640 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  font-family: var(--b-font-display) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.trace-ai-companion-dock * {
+  box-sizing: border-box !important;
+}
+
+/* ============================================================
+   2. COMPANION HANGING TAB / HANDLE (ALWAYS ACCESSIBLE)
+   ============================================================ */
+.companion-tab-handle {
+  pointer-events: auto !important;
+  width: 36px !important;
+  min-height: 140px !important;
+  background: var(--b-surface) !important;
+  border: 3px solid var(--b-black) !important;
+  border-left: none !important;
+  box-shadow: 4px 4px 0px 0px var(--b-black) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 4px !important;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+.companion-tab-handle:hover {
+  background: #FFF9E6 !important;
+  transform: translateX(3px) !important;
+  box-shadow: 6px 4px 0px 0px var(--b-black) !important;
+}
+
+.companion-tab-handle:active {
+  transform: translateX(1px) !important;
+  box-shadow: 2px 2px 0px 0px var(--b-black) !important;
+}
+
+/* Geometric Trinity Marks on Tab */
+.companion-handle-marks {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+  margin-bottom: 6px !important;
+}
+
+.geo-mark-circle {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--b-red) !important;
+  border: 1.5px solid var(--b-black) !important;
+  border-radius: 50% !important;
+}
+
+.geo-mark-square {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--b-blue) !important;
+  border: 1.5px solid var(--b-black) !important;
+  border-radius: 0px !important;
+}
+
+.geo-mark-triangle {
+  width: 0 !important;
+  height: 0 !important;
+  border-left: 4.5px solid transparent !important;
+  border-right: 4.5px solid transparent !important;
+  border-bottom: 8px solid var(--b-yellow) !important;
+}
+
+/* Vertical Text Label */
+.companion-handle-label {
+  writing-mode: vertical-rl !important;
+  text-orientation: mixed !important;
+  font-family: var(--b-font-display) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  color: var(--b-black) !important;
+  transform: rotate(180deg) !important;
+  padding: 4px 0 !important;
+}
+
+/* Status Beacon Dot */
+.companion-handle-beacon {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  border: 2px solid var(--b-black) !important;
+  background: var(--b-blue) !important;
+  margin-top: 4px !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.companion-handle-beacon.beacon-threat {
+  background: var(--b-red) !important;
+  animation: bauhausBeaconPulse 1.2s infinite ease-in-out !important;
+}
+
+.companion-handle-beacon.beacon-scam {
+  background: var(--b-yellow) !important;
+}
+
+.companion-handle-beacon.beacon-safe {
+  background: var(--b-blue) !important;
+}
+
+@keyframes bauhausBeaconPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(208, 32, 32, 0.7); }
+  50% { transform: scale(1.15); box-shadow: 0 0 0 4px rgba(208, 32, 32, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(208, 32, 32, 0); }
+}
+
+/* ============================================================
+   3. COMPANION SLIDE-OUT PANEL (THE DRAWER)
+   ============================================================ */
+.companion-panel {
+  pointer-events: auto !important;
+  width: 325px !important;
+  max-height: 85vh !important;
+  background: var(--b-canvas) !important;
+  border: 3px solid var(--b-black) !important;
+  border-left: none !important;
+  box-shadow: 6px 6px 0px 0px var(--b-black) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease !important;
+  border-radius: 0 4px 4px 0 !important;
+  color: var(--b-black) !important;
+}
+
+/* Collapsed State: hidden completely off-canvas */
+.trace-ai-companion-dock.is-collapsed .companion-panel {
+  transform: translateX(-105%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+}
+
+/* Expanded State: flush next to handle */
+.trace-ai-companion-dock.is-expanded .companion-panel {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  position: relative !important;
+}
+
+/* Panel Header */
+.companion-panel-header {
+  background: var(--b-white) !important;
+  border-bottom: 3px solid var(--b-black) !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.companion-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.companion-brand-marks {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+.companion-title-text {
+  font-family: var(--b-font-display) !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: uppercase !important;
+  color: var(--b-black) !important;
+}
+
+.companion-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* HIDE BUTTON (Requested by user) */
+.companion-hide-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: var(--b-surface) !important;
+  color: var(--b-black) !important;
+  border: 2px solid var(--b-black) !important;
+  border-radius: 0px !important;
+  box-shadow: 2px 2px 0px 0px var(--b-black) !important;
+  padding: 3px 8px !important;
+  font-family: var(--b-font-display) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  cursor: pointer !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+.companion-hide-btn:hover {
+  background: #EFEFEF !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 3px 3px 0px 0px var(--b-black) !important;
+}
+
+.companion-hide-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0px 0px 0px 0px var(--b-black) !important;
+}
+
+/* Panel Body */
+.companion-panel-body {
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+/* Active Email Context Block */
+.companion-email-card {
+  background: var(--b-white) !important;
+  border: 2px solid var(--b-black) !important;
+  box-shadow: 3px 3px 0px 0px var(--b-black) !important;
+  padding: 10px !important;
+}
+
+.companion-card-label {
+  font-family: var(--b-font-mono) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #666 !important;
+  margin-bottom: 4px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.companion-card-sender {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--b-black) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin-bottom: 2px !important;
+}
+
+.companion-card-subject {
+  font-size: 11px !important;
+  color: #333 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ============================================================
+   4. CONTEXTUAL THREAT LEVEL VERDICT CARD
+   Red: Critical Phishing • Yellow: Scam Likely • Blue: Benign
+   ============================================================ */
+.companion-verdict-card {
+  border: 2px solid var(--b-black) !important;
+  box-shadow: 3px 3px 0px 0px var(--b-black) !important;
+  padding: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Critical Phishing (Red) */
+.companion-verdict-card.verdict-critical {
+  background: var(--b-red) !important;
+  color: #FFFFFF !important;
+}
+
+/* Scam Likely (Yellow) */
+.companion-verdict-card.verdict-scam {
+  background: var(--b-yellow) !important;
+  color: var(--b-black) !important;
+}
+
+/* Benign / Safe (Blue) */
+.companion-verdict-card.verdict-benign {
+  background: var(--b-blue) !important;
+  color: #FFFFFF !important;
+}
+
+.companion-verdict-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 6px !important;
+}
+
+.verdict-badge-label {
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+.verdict-score-pill {
+  background: #FFFFFF !important;
+  color: var(--b-black) !important;
+  border: 1.5px solid var(--b-black) !important;
+  padding: 2px 6px !important;
+  font-family: var(--b-font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+}
+
+.verdict-advice-text {
+  font-size: 10.5px !important;
+  line-height: 1.4 !important;
+  margin-top: 4px !important;
+  font-weight: 500 !important;
+}
+
+/* Flagged Tokens List */
+.companion-tokens-box {
+  margin-top: 8px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+.companion-token-pill {
+  background: #FFFFFF !important;
+  color: var(--b-black) !important;
+  border: 1.5px solid var(--b-black) !important;
+  font-family: var(--b-font-mono) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  padding: 1px 5px !important;
+  border-radius: 0px !important;
+}
+
+/* Action Button Row */
+.companion-actions-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.btn-companion-scan {
+  background: var(--b-blue) !important;
+  color: #FFFFFF !important;
+  border: 2px solid var(--b-black) !important;
+  border-radius: 0px !important;
+  box-shadow: 3px 3px 0px 0px var(--b-black) !important;
+  padding: 8px 12px !important;
+  font-family: var(--b-font-display) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+.btn-companion-scan:hover {
+  background: #0D35A6 !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 4px 4px 0px 0px var(--b-black) !important;
+}
+
+.btn-companion-scan:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0px 0px 0px 0px var(--b-black) !important;
+}
+
+.link-companion-studio {
+  display: block !important;
+  text-align: center !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--b-blue) !important;
+  text-decoration: none !important;
+  padding: 4px !important;
+  border: 1px dashed var(--b-black) !important;
+  background: #FFFFFF !important;
+  transition: all 0.15s ease !important;
+}
+
+.link-companion-studio:hover {
+  background: #FFF9E6 !important;
+  color: var(--b-black) !important;
+  border-style: solid !important;
+}
+
+/* ============================================================
+   5. INLINE HEADER VERIFY BUTTON (COMPACT & PROPORTIONAL)
+   ============================================================ */
+.trace-ai-inline-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: var(--b-surface) !important;
+  color: var(--b-black) !important;
+  border: 2px solid var(--b-black) !important;
+  border-radius: 9999px !important;
+  box-shadow: 2px 2px 0px 0px var(--b-black) !important;
+  font-family: var(--b-font-display) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 4px 10px !important;
+  margin: 6px 0 8px 0 !important;
+  cursor: pointer !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  z-index: 99 !important;
+}
+
+.trace-ai-inline-btn:hover {
+  background: #FFF9E6 !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 3px 3px 0px 0px var(--b-black) !important;
+}
+
+.trace-ai-inline-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0px 0px 0px 0px var(--b-black) !important;
+}
+
+.inline-btn-dot {
+  width: 6px !important;
+  height: 6px !important;
+  background: var(--b-blue) !important;
+  border: 1px solid var(--b-black) !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+}
+
+/* ============================================================
+   6. OPTIONAL SLIM NOTIFICATION BANNER (NON-INTRUSIVE)
+   ============================================================ */
+.trace-ai-banner {
+  margin: 8px 0 12px 0 !important;
+  border: 2px solid var(--b-black) !important;
+  box-shadow: 4px 4px 0px 0px var(--b-black) !important;
+  font-family: var(--b-font-display) !important;
+  position: relative !important;
+  z-index: 100 !important;
+  animation: traceSlideDown 0.2s ease-out !important;
+  border-radius: 0px !important;
+  background: var(--b-surface) !important;
+}
+
+@keyframes traceSlideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.trace-ai-banner .banner-inner {
+  padding: 10px 12px !important;
+}
+
+.trace-ai-banner.banner-critical {
+  background: var(--b-red) !important;
+  color: #FFFFFF !important;
+}
+
+.trace-ai-banner.banner-scam {
+  background: var(--b-yellow) !important;
+  color: var(--b-black) !important;
+}
+
+.trace-ai-banner.banner-benign {
+  background: var(--b-blue) !important;
+  color: #FFFFFF !important;
+}
+
+.trace-ai-banner.banner-scanning {
+  background: var(--b-canvas) !important;
+  color: var(--b-black) !important;
+  border-style: dashed !important;
+}
+
+.banner-top-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.banner-title-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.banner-title-text {
+  font-size: 11.5px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
+}
+
+.banner-score-pill {
+  background: #FFFFFF !important;
+  color: var(--b-black) !important;
+  border: 1.5px solid var(--b-black) !important;
+  padding: 2px 6px !important;
+  font-family: var(--b-font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+}
+
+.banner-rec-text {
+  font-size: 10.5px !important;
+  line-height: 1.4 !important;
+  margin: 4px 0 6px 0 !important;
+}
+
+.banner-footer-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.2) !important;
+  padding-top: 6px !important;
+  margin-top: 4px !important;
+}
+
+.banner-btn-dismiss {
+  background: #FFFFFF !important;
+  border: 1.5px solid var(--b-black) !important;
+  color: var(--b-black) !important;
+  font-family: var(--b-font-display) !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  padding: 2px 6px !important;
+  cursor: pointer !important;
+}
+
+.banner-btn-dismiss:hover {
+  background: #EFEFEF !important;
+}
+
+/* Suspicious Links Highlight */
+.trace-ai-flagged-link {
+  outline: 2px solid var(--b-red) !important;
+  background: rgba(208, 32, 32, 0.15) !important;
+  cursor: help !important;
+}

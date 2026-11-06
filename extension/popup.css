@@ -1,0 +1,638 @@
+/* ============================================================
+   TRACE-AI BROWSER EXTENSION • POPUP STYLESHEET
+   Authentic 1920s Bauhaus Constructivist Design System
+   Pure Geometry • Primary Color Blocking • Hard Offset Shadows
+   ============================================================ */
+
+:root {
+  /* Bauhaus Palette */
+  --bg-canvas: #F0F0F0;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+
+  --b-black: #121212;
+  --b-white: #FFFFFF;
+  --b-muted: #E0E0E0;
+
+  /* Primaries */
+  --b-red: #D02020;
+  --b-blue: #1040C0;
+  --b-yellow: #F0C020;
+
+  /* Contextual Threat Semantics */
+  --threat-critical: #D02020;
+  --threat-scam: #F0C020;
+  --threat-safe: #1040C0;
+
+  /* Typography */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Bauhaus Hard Shadows */
+  --shadow-sm: 2px 2px 0px 0px #121212;
+  --shadow-md: 3px 3px 0px 0px #121212;
+  --shadow-lg: 4px 4px 0px 0px #121212;
+  --shadow-xl: 6px 6px 0px 0px #121212;
+
+  /* Aliases for cross-compatibility */
+  --bauhaus-black: var(--b-black);
+  --bauhaus-white: var(--b-white);
+  --bauhaus-canvas: var(--bg-canvas);
+  --bauhaus-red: var(--b-red);
+  --bauhaus-blue: var(--b-blue);
+  --bauhaus-yellow: var(--b-yellow);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 375px;
+  min-height: 500px;
+  background-color: var(--bg-canvas);
+  font-family: var(--font-display);
+  color: var(--b-black);
+  font-size: 12.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.popup-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  background-color: var(--bg-canvas);
+}
+
+/* ============================================================
+   1. CONSTRUCTIVIST HEADER & BRAND
+   ============================================================ */
+.popup-header {
+  background: var(--b-white);
+  border-bottom: 3px solid var(--b-black);
+  padding: 10px 14px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bauhaus Trinity Mark: Circle, Square, Triangle */
+.brand-mark-bauhaus {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--b-black);
+  padding: 4px 6px;
+  box-shadow: var(--shadow-sm);
+  border-radius: 0px;
+}
+
+.mark-circle {
+  width: 9px;
+  height: 9px;
+  background: var(--b-red);
+  border: 1.5px solid var(--b-black);
+  border-radius: 50%;
+}
+
+.mark-square {
+  width: 9px;
+  height: 9px;
+  background: var(--b-blue);
+  border: 1.5px solid var(--b-black);
+  border-radius: 0px;
+}
+
+.mark-triangle {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--b-yellow);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 13.5px;
+  letter-spacing: -0.02em;
+  color: var(--b-black);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.backend-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--b-white);
+  border: 1.5px solid var(--b-black);
+  border-radius: 9999px;
+  padding: 2px 7px;
+  box-shadow: var(--shadow-sm);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--b-blue);
+  border: 1px solid var(--b-black);
+}
+
+.status-dot.online {
+  background: #10B981;
+}
+
+.status-text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   2. BAUHAUS NAVIGATION TABS
+   ============================================================ */
+.popup-nav {
+  display: flex;
+  background: var(--b-white);
+  border-bottom: 3px solid var(--b-black);
+  padding: 6px 10px;
+  gap: 6px;
+}
+
+.nav-btn {
+  flex: 1;
+  background: var(--bg-canvas);
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  box-shadow: var(--shadow-sm);
+  color: var(--b-black);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 2px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-align: center;
+}
+
+.nav-btn:hover {
+  background: #FFF9E6;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-btn.active {
+  background: var(--b-red);
+  color: var(--b-white);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 0;
+}
+
+/* ============================================================
+   3. MAIN CONTENT PANES & CARDS
+   ============================================================ */
+.popup-main {
+  flex: 1;
+  padding: 12px;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+  animation: bauhausFade 0.15s ease-out;
+}
+
+@keyframes bauhausFade {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pane-card {
+  background: var(--b-surface);
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  box-shadow: var(--shadow-lg);
+  padding: 12px;
+  position: relative;
+}
+
+.card-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--b-black);
+}
+
+.badge-pill {
+  background: var(--b-blue);
+  color: var(--b-white);
+  border: 1.5px solid var(--b-black);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 0px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--b-black);
+  line-height: 1.2;
+}
+
+.card-sub {
+  font-size: 10px;
+  color: #555;
+  margin-top: 1px;
+}
+
+/* ============================================================
+   4. BUTTONS & INPUTS (PROPORTIONAL & COMPACT)
+   ============================================================ */
+.btn-primary-bauhaus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  background: var(--b-red);
+  color: var(--b-white);
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-primary-bauhaus:hover {
+  background: #B81919;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary-bauhaus:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0;
+}
+
+.btn-secondary-bauhaus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  background: var(--b-white);
+  color: var(--b-black);
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-secondary-bauhaus:hover {
+  background: #EFEFEF;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary-bauhaus:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0;
+}
+
+/* Textarea & Inputs */
+.bauhaus-textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  padding: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--b-black);
+  resize: vertical;
+  margin-bottom: 8px;
+  outline: none;
+}
+
+.bauhaus-textarea:focus {
+  box-shadow: var(--shadow-md);
+}
+
+.bauhaus-input {
+  width: 100%;
+  min-height: 30px;
+  background: var(--bg-input);
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--b-black);
+  outline: none;
+}
+
+.bauhaus-input:focus {
+  box-shadow: var(--shadow-md);
+}
+
+.bauhaus-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--b-black);
+  margin-bottom: 4px;
+}
+
+.input-group {
+  margin-bottom: 10px;
+}
+
+.help-text {
+  display: block;
+  font-size: 9px;
+  color: #666;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+}
+
+/* Preset Specimen Buttons */
+.specimen-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.specimen-lbl {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mini-specimen-btn {
+  background: var(--b-white);
+  border: 1.5px solid var(--b-black);
+  border-radius: 0px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+  box-shadow: 1px 1px 0px 0px #121212;
+}
+
+.mini-specimen-btn:hover {
+  background: #FFF9E6;
+}
+
+.action-btn-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.action-btn-row .btn-primary-bauhaus {
+  flex: 3;
+}
+
+.action-btn-row .btn-secondary-bauhaus {
+  flex: 1;
+}
+
+/* Range slider */
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bauhaus-range {
+  flex: 1;
+  accent-color: var(--b-red);
+}
+
+.range-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--b-white);
+  border: 1.5px solid var(--b-black);
+  padding: 2px 6px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.bauhaus-checkbox {
+  accent-color: var(--b-red);
+  width: 14px;
+  height: 14px;
+}
+
+.checkbox-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   5. VERDICT RESULT CARDS (BAUHAUS COLOR BLOCKING)
+   ============================================================ */
+.quick-result-card,
+.scan-result-container,
+.domain-result-card {
+  margin-top: 10px;
+  border-top: 2px solid var(--b-black);
+  padding-top: 10px;
+}
+
+.verdict-banner {
+  border: 2px solid var(--b-black);
+  border-radius: 0px;
+  box-shadow: var(--shadow-md);
+  padding: 8px 10px;
+  background: var(--threat-critical);
+  color: var(--b-white);
+}
+
+.verdict-banner.critical,
+.verdict-banner.verdict-critical {
+  background: var(--threat-critical);
+  color: var(--b-white);
+}
+
+.verdict-banner.scam,
+.verdict-banner.verdict-scam {
+  background: var(--threat-scam);
+  color: var(--b-black);
+}
+
+.verdict-banner.benign,
+.verdict-banner.verdict-benign {
+  background: var(--threat-safe);
+  color: var(--b-white);
+}
+
+.verdict-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.verdict-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.verdict-score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--b-white);
+  color: var(--b-black);
+  border: 1.5px solid var(--b-black);
+  padding: 1px 5px;
+}
+
+.verdict-meter-bar {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--b-black);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.verdict-meter-fill {
+  height: 100%;
+  background: var(--b-white);
+  transition: width 0.3s ease;
+}
+
+.tokens-section {
+  margin-top: 8px;
+}
+
+.tokens-lbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.tokens-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.token-badge {
+  background: var(--b-white);
+  border: 1.5px solid var(--b-black);
+  color: var(--b-black);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+}
+
+/* ============================================================
+   6. FOOTER
+   ============================================================ */
+.popup-footer {
+  background: var(--b-white);
+  border-top: 3px solid var(--b-black);
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.studio-link {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--b-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.studio-link:hover {
+  color: var(--b-black);
+  text-decoration: underline;
+}

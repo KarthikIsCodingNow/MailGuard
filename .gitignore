@@ -1,6 +1,9 @@
 # Environments
+.venv
 .venv/
+venv
 venv/
+mac_venv
 mac_venv/
 env/
 ENV/

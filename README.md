@@ -104,3 +104,34 @@ python -m uvicorn app.main:app --reload --port 8000
 Access the application in your browser:
 - **Web Interface**: `http://localhost:8000`
 - **Interactive API Docs (Swagger)**: `http://localhost:8000/docs`
+
+---
+
+## 🧩 Chrome Extension (Gmail Live Threat Defense)
+
+The repository includes a ready-to-use Chrome Extension (Manifest V3) located in the `extension/` folder. It provides a non-obtrusive, left-hanging companion dock on Gmail (`mail.google.com`) and Outlook Web to evaluate incoming emails in real time.
+
+### How to Install in Google Chrome:
+1. Open Google Chrome and navigate to `chrome://extensions/`.
+2. In the top-right corner, enable **Developer mode**.
+3. In the top-left corner, click **Load unpacked**.
+4. Select the `extension/` folder from this repository.
+5. The **TRACE-AI / MailGuard** shield icon will appear in your extensions toolbar.
+
+### Demonstrating on Gmail:
+1. Ensure your MailGuard backend is running (`http://127.0.0.1:8000`).
+2. Open [Gmail](https://mail.google.com) in Chrome.
+3. Open any email message.
+4. Click the **TRACE-AI** handle on the left edge of your screen (or open the extension popup).
+5. The dock reads the subject, sender, and body passively, querying MailGuard's ML & Lookalike engine to render the live Threat Verdict, risk score, and detected psychological/spoofing cues.
+
+---
+
+## ☁️ Deploying to Vercel
+
+The repository is pre-configured with `vercel.json` and zero-dependency serverless functions in `api/`:
+1. Push your repository to GitHub.
+2. In the [Vercel Dashboard](https://vercel.com/new), import the `MailGuard` repository.
+3. Keep default settings (Framework Preset: **Other**, Root Directory: `./`).
+4. Click **Deploy**.
+5. Vercel will instantly build and serve the Swiss-style frontend via its global Edge CDN, backed by serverless API handlers for `/api/evaluate`, `/api/analyze-text`, and `/api/ml/predict`.

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACE-AI • Threat Defense Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-wrapper">
+
+    <!-- Constructivist Bauhaus Header -->
+    <header class="popup-header">
+      <div class="brand-row">
+        <div class="brand-group">
+          <div class="brand-mark-bauhaus" title="Bauhaus Constructivist Identity">
+            <span class="mark-circle"></span>
+            <span class="mark-square"></span>
+            <span class="mark-triangle"></span>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-name">TRACE-AI // SHIELD</div>
+            <div class="brand-subtitle">Machine Learning Laboratory</div>
+          </div>
+        </div>
+        <div class="backend-pill" id="backend-status-pill" title="Backend ML Telemetry Status">
+          <span class="status-dot online" id="status-dot"></span>
+          <span class="status-text" id="status-text">ML ONLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bauhaus Tab Navigation -->
+    <nav class="popup-nav">
+      <button type="button" class="nav-btn active" data-tab="tab-scan">Webmail</button>
+      <button type="button" class="nav-btn" data-tab="tab-quick">Quick ML</button>
+      <button type="button" class="nav-btn" data-tab="tab-domain">Lookalike</button>
+      <button type="button" class="nav-btn" data-tab="tab-settings">Config</button>
+    </nav>
+
+    <!-- Main Views -->
+    <main class="popup-main">
+
+      <!-- TAB 1: WEBMAIL SCANNER -->
+      <section class="tab-pane active" id="tab-scan">
+        <div class="pane-card">
+          <div class="card-intro">
+            <div class="badge-pill">01</div>
+            <div>
+              <h3 class="card-title">Active Webmail Threat Scanner</h3>
+              <p class="card-sub">Extract and evaluate open emails in Gmail & Outlook in real time.</p>
+            </div>
+          </div>
+
+          <button type="button" id="btn-scan-active-tab" class="btn-primary-bauhaus">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Scan Current Email / Page</span>
+          </button>
+
+          <div class="scan-result-container" id="scan-result-container" style="display: none;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: QUICK ML INFERENCE -->
+      <section class="tab-pane" id="tab-quick">
+        <div class="pane-card">
+          <div class="card-intro">
+            <div class="badge-pill">02</div>
+            <div>
+              <h3 class="card-title">Real-Time Text Vectorizer</h3>
+              <p class="card-sub">Evaluate suspicious text tokens with the 25k-feature model.</p>
+            </div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="specimen-lbl">Presets:</span>
+            <button type="button" class="mini-specimen-btn" data-preset="o365">O365</button>
+            <button type="button" class="mini-specimen-btn" data-preset="bec">CEO Wire</button>
+            <button type="button" class="mini-specimen-btn" data-preset="clean">Safe Digest</button>
+          </div>
+
+          <textarea id="quick-text-input" rows="4" class="bauhaus-textarea" placeholder="Paste suspicious email text, headers, or subject..."></textarea>
+
+          <div class="action-btn-row">
+            <button type="button" id="btn-evaluate-text" class="btn-primary-bauhaus">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Evaluate Model</span>
+            </button>
+            <button type="button" id="btn-clear-quick" class="btn-secondary-bauhaus">Clear</button>
+          </div>
+
+          <div class="quick-result-card" id="quick-result-card" style="display: none;">
+            <div class="verdict-banner" id="quick-verdict-banner">
+              <div class="verdict-header">
+                <span class="verdict-title" id="quick-verdict-title">PHISHING / THREAT</span>
+                <span class="verdict-score" id="quick-verdict-score">98.4%</span>
+              </div>
+              <div class="verdict-meter-bar">
+                <div class="verdict-meter-fill" id="quick-meter-fill" style="width: 98%;"></div>
+              </div>
+            </div>
+
+            <div class="tokens-section">
+              <div class="tokens-lbl">High-Magnitude Threat N-Grams:</div>
+              <div class="tokens-cloud" id="quick-tokens-cloud">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LOOKALIKE & HOMOGLYPH -->
+      <section class="tab-pane" id="tab-domain">
+        <div class="pane-card">
+          <div class="card-intro">
+            <div class="badge-pill">03</div>
+            <div>
+              <h3 class="card-title">Lookalike Domain Inspector</h3>
+              <p class="card-sub">Identify homoglyphs, typosquatting & brand spoofing.</p>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="bauhaus-label" for="domain-input">Domain or URL to Test</label>
+            <input type="text" id="domain-input" class="bauhaus-input" placeholder="e.g. micros0ft-security.com" value="micros0ft.com">
+          </div>
+
+          <button type="button" id="btn-check-domain" class="btn-primary-bauhaus">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Analyze Domain</span>
+          </button>
+
+          <div class="domain-result-card" id="domain-result-card" style="display: none;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CONFIGURATION -->
+      <section class="tab-pane" id="tab-settings">
+        <div class="pane-card">
+          <div class="card-intro">
+            <div class="badge-pill">04</div>
+            <div>
+              <h3 class="card-title">Extension Settings</h3>
+              <p class="card-sub">Configure API connection and detection sensitivity.</p>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="bauhaus-label" for="cfg-backend-url">TRACE-AI Backend Gateway</label>
+            <input type="text" id="cfg-backend-url" class="bauhaus-input" value="http://localhost:8000">
+            <span class="help-text">Local server or enterprise gateway address.</span>
+          </div>
+
+          <div class="input-group">
+            <label class="bauhaus-label" for="cfg-threshold">Threat Sensitivity Threshold (&tau;)</label>
+            <div class="range-row">
+              <input type="range" id="cfg-threshold" min="0.10" max="0.90" step="0.05" value="0.50" class="bauhaus-range">
+              <span class="range-val" id="cfg-threshold-val">0.50</span>
+            </div>
+            <span class="help-text">&tau;=0.20 (Threat Hunter) &bull; &tau;=0.50 (Balanced) &bull; &tau;=0.80 (Strict)</span>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfg-autoscan" class="bauhaus-checkbox" checked>
+            <label for="cfg-autoscan" class="checkbox-lbl">Auto-inspect emails in Gmail & Outlook</label>
+          </div>
+
+          <button type="button" id="btn-save-settings" class="btn-primary-bauhaus" style="width: 100%; margin-top: 10px;">
+            Save Configuration
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Studio Link -->
+    <footer class="popup-footer">
+      <a href="http://localhost:8000/" target="_blank" class="studio-link" id="link-open-studio">
+        <span>Launch Threat Intelligence Studio &rarr;</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
