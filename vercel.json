@@ -1,38 +1,48 @@
 {
-  "version": 2,
   "cleanUrls": true,
-  "routes": [
+  "headers": [
     {
-      "src": "/api/ml/predict",
-      "dest": "/api/ml/predict.js"
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Credentials", "value": "true" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,OPTIONS,PATCH,DELETE,POST,PUT" },
+        { "key": "Access-Control-Allow-Headers", "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/styles.css",
+      "destination": "/frontend/styles.css"
     },
     {
-      "src": "/api/intelligence/analyze-domain-url",
-      "dest": "/api/intelligence/analyze-domain-url.js"
+      "source": "/app.js",
+      "destination": "/frontend/app.js"
     },
     {
-      "src": "/api/evaluate",
-      "dest": "/api/evaluate.js"
+      "source": "/companion-test.html",
+      "destination": "/frontend/companion-test.html"
     },
     {
-      "src": "/api/analyze-text",
-      "dest": "/api/analyze-text.js"
+      "source": "/companion-test",
+      "destination": "/frontend/companion-test.html"
     },
     {
-      "src": "/api/info",
-      "dest": "/api/info.js"
+      "source": "/trace-ai-extension.zip",
+      "destination": "/frontend/trace-ai-extension.zip"
     },
     {
-      "src": "/styles.css",
-      "dest": "/frontend/styles.css"
+      "source": "/api/extension/download",
+      "destination": "/frontend/trace-ai-extension.zip"
     },
     {
-      "src": "/app.js",
-      "dest": "/frontend/app.js"
+      "source": "/",
+      "destination": "/frontend/index.html"
     },
     {
-      "src": "/(.*)",
-      "dest": "/frontend/index.html"
+      "source": "/((?!api/).*)",
+      "destination": "/frontend/index.html"
     }
   ]
 }

@@ -1,0 +1,11 @@
+backend/
+mac_venv/
+venv/
+.venv/
+ppts/
+scratch/
+*.pptx
+*.pdf
+*.tar.gz
+*.pkl
+requirements.txt

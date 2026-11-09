@@ -2,5 +2,9 @@
   "name": "mailguard",
   "version": "1.0.0",
   "description": "MailGuard AI Email Threat Detection & Forensic Intelligence Platform",
-  "private": true
+  "private": true,
+  "scripts": {
+    "dev": "python -m uvicorn backend.app.main:app --reload --port 8000",
+    "start": "python -m uvicorn backend.app.main:app --port 8000"
+  }
 }

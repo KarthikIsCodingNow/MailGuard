@@ -38,3 +38,4 @@ module.exports = (req, res) => {
     detected_threat_tokens: detected
   });
 };
+
