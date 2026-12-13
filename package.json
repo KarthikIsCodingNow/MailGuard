@@ -4,7 +4,8 @@
   "description": "MailGuard AI Email Threat Detection & Forensic Intelligence Platform",
   "private": true,
   "scripts": {
-    "dev": "python -m uvicorn backend.app.main:app --reload --port 8000",
-    "start": "python -m uvicorn backend.app.main:app --port 8000"
+    "build": "echo \"Static frontend and Node serverless API ready\"",
+    "dev:backend": "python -m uvicorn backend.app.main:app --reload --port 8000",
+    "start:backend": "python -m uvicorn backend.app.main:app --port 8000"
   }
 }
