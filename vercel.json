@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "outputDirectory": "frontend",
   "cleanUrls": true,
   "headers": [
     {
@@ -14,36 +15,8 @@
   ],
   "rewrites": [
     {
-      "source": "/styles.css",
-      "destination": "/frontend/styles.css"
-    },
-    {
-      "source": "/app.js",
-      "destination": "/frontend/app.js"
-    },
-    {
-      "source": "/companion-test.html",
-      "destination": "/frontend/companion-test.html"
-    },
-    {
-      "source": "/companion-test",
-      "destination": "/frontend/companion-test.html"
-    },
-    {
-      "source": "/trace-ai-extension.zip",
-      "destination": "/frontend/trace-ai-extension.zip"
-    },
-    {
-      "source": "/api/extension/download",
-      "destination": "/frontend/trace-ai-extension.zip"
-    },
-    {
-      "source": "/",
-      "destination": "/frontend/index.html"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/frontend/index.html"
+      "source": "/((?!api/|styles\\.css|app\\.js).*)",
+      "destination": "/index.html"
     }
   ]
 }
