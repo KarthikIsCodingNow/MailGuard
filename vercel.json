@@ -15,7 +15,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|styles\\.css|app\\.js).*)",
+      "source": "/((?!api/|styles\\.css|app\\.js|assets/|mailguard-extension\\.zip).*)",
       "destination": "/index.html"
     }
   ]

@@ -322,6 +322,30 @@ function setupNavigation() {
       STATE.activeTab = target;
     });
   });
+
+  document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-jump-tab');
+      const targetTab = document.querySelector(`.nav-tab[data-tab="${target}"]`);
+      if (targetTab) {
+        targetTab.click();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  const copyExtBtn = document.getElementById('btn-copy-ext-url');
+  if (copyExtBtn) {
+    copyExtBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('chrome://extensions/');
+        copyExtBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyExtBtn.textContent = 'Copy chrome://extensions/'; }, 2000);
+      } catch (err) {
+        copyExtBtn.textContent = 'chrome://extensions/';
+      }
+    });
+  }
 }
 
 // ============================================================

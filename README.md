@@ -1,5 +1,7 @@
 # MailGuard
 
+**Live Deployment:** [mailguard-v1.vercel.app](https://mailguard-v1.vercel.app)
+
 Email forensics, phishing detection, and ML evaluation platform built with FastAPI, scikit-learn, Neo4j, and a Manifest V3 Chrome extension.
 
 MailGuard inspects raw `.eml` files or pasted email text across multiple layers: RFC 822/MIME parsing, SPF/DKIM/DMARC authentication checks, `Received` hop reconstruction, lookalike domain detection, NLP social-engineering heuristics, and a TF-IDF + Logistic Regression classifier.
@@ -99,10 +101,12 @@ python -m uvicorn app.main:app --reload --port 8000
 
 ## Chrome Extension (Gmail / Outlook Web)
 
-1. Open `chrome://extensions/` in Google Chrome.
-2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** and select the `extension/` folder from this repository.
-4. Ensure the backend is running at `http://localhost:8000` (optional—an offline heuristic fallback runs if it is not).
+You can download the pre-packaged extension directly from [mailguard-v1.vercel.app](https://mailguard-v1.vercel.app) (`mailguard-extension.zip`) or load `extension/` directly from this repository:
+
+1. Download and unzip `mailguard-extension.zip` (or clone the repo and use `extension/`).
+2. Open `chrome://extensions/` in Google Chrome and enable **Developer mode** (top right).
+3. Click **Load unpacked** and select the `extension/` folder.
+4. By default, the extension connects to `https://mailguard-v1.vercel.app` (you can switch it to `http://localhost:8000` in the extension's **Config** tab if running locally).
 5. Open [Gmail](https://mail.google.com), click any email, and open the **TRACE-AI** tab on the left edge of the page or click the extension icon in the toolbar.
 
 ---

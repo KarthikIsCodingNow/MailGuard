@@ -32,16 +32,20 @@
 
       <!-- Swiss Numbered Navigation Tabs -->
       <nav class="nav-tabs" role="tablist">
-        <button class="nav-tab active" id="tab-eval-btn" data-tab="eval" role="tab" aria-selected="true">
+        <button class="nav-tab active" id="tab-ext-btn" data-tab="extension" role="tab" aria-selected="true">
           <span class="tab-idx">01</span>
+          <span>Chrome Extension</span>
+        </button>
+        <button class="nav-tab" id="tab-eval-btn" data-tab="eval" role="tab" aria-selected="false">
+          <span class="tab-idx">02</span>
           <span>Evaluation Lab</span>
         </button>
         <button class="nav-tab" id="tab-scan-btn" data-tab="scan" role="tab" aria-selected="false">
-          <span class="tab-idx">02</span>
+          <span class="tab-idx">03</span>
           <span>Threat Playground</span>
         </button>
         <button class="nav-tab" id="tab-arch-btn" data-tab="arch" role="tab" aria-selected="false">
-          <span class="tab-idx">03</span>
+          <span class="tab-idx">04</span>
           <span>Architecture &amp; Forensics</span>
         </button>
       </nav>
@@ -65,9 +69,158 @@
   <main class="app-main">
 
     <!-- ======================================================== -->
-    <!-- 01. ML EVALUATION LAB                                    -->
+    <!-- 01. CHROME EXTENSION DOWNLOAD & INSTALL GUIDE            -->
     <!-- ======================================================== -->
-    <section class="tab-pane active" id="pane-eval" role="tabpanel">
+    <section class="tab-pane active" id="pane-extension" role="tabpanel">
+      <!-- Featured Hero Spotlight -->
+      <div class="ext-hero-banner">
+        <div class="ext-hero-main">
+          <div class="ext-hero-kicker">
+            <span class="ext-kicker-badge">LIVE RELEASE // MANIFEST V3</span>
+            <span class="ext-kicker-endpoint">Connected to mailguard-v1.vercel.app</span>
+          </div>
+          <h1 class="ext-hero-title">Protect Gmail &amp; Outlook in Real Time.</h1>
+          <p class="ext-hero-lead">
+            Install the MailGuard (TRACE-AI) Chrome Extension to scan incoming emails inside Gmail and Outlook Web, catch lookalike homoglyph domains, and inspect threat tokens directly from a non-intrusive side dock.
+          </p>
+          <div class="ext-hero-actions">
+            <a href="mailguard-extension.zip" download="mailguard-extension.zip" class="btn-ext-download" id="btn-download-extension">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Extension (.zip)</span>
+            </a>
+            <a href="#install-guide-grid" class="btn-ext-secondary">
+              <span>Step-by-Step Guide ↓</span>
+            </a>
+            <button type="button" class="btn-ext-ghost" data-jump-tab="scan">
+              <span>Try Threat Playground →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ext-hero-specs">
+          <div class="ext-spec-header">PACKAGE SPECIFICATION</div>
+          <div class="ext-spec-row">
+            <span class="ext-spec-key">Version</span>
+            <span class="ext-spec-val">v1.0.0 (Manifest V3)</span>
+          </div>
+          <div class="ext-spec-row">
+            <span class="ext-spec-key">Bundle Size</span>
+            <span class="ext-spec-val">25 KB (.zip)</span>
+          </div>
+          <div class="ext-spec-row">
+            <span class="ext-spec-key">Supported Webmail</span>
+            <span class="ext-spec-val">Gmail &amp; Outlook Web</span>
+          </div>
+          <div class="ext-spec-row">
+            <span class="ext-spec-key">Default API</span>
+            <span class="ext-spec-val">mailguard-v1.vercel.app</span>
+          </div>
+          <div class="ext-spec-row">
+            <span class="ext-spec-key">Offline Mode</span>
+            <span class="ext-spec-val ext-spec-ok">Built-in Fallback Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Illustrated 4-Step Installation Guide -->
+      <div class="section-header-block" id="install-guide-grid" style="margin-top: 32px;">
+        <div>
+          <span class="section-label">Section 01 // 30-Second Setup</span>
+          <h2 class="display-heading">Step-by-Step Installation Guide</h2>
+        </div>
+        <div class="section-description">
+          Follow these four visual steps to load the unpacked extension into Google Chrome, Brave, or Microsoft Edge and start scanning emails in Gmail.
+        </div>
+      </div>
+
+      <div class="ext-steps-grid">
+        <!-- Step 1 -->
+        <article class="ext-step-card">
+          <div class="ext-step-top">
+            <span class="ext-step-num">STEP 01</span>
+            <span class="ext-step-tag">DOWNLOAD &amp; EXTRACT</span>
+          </div>
+          <h3 class="ext-step-title">Download and unzip the extension archive</h3>
+          <p class="ext-step-desc">
+            Click <strong>Download Extension (.zip)</strong> above to save <code>mailguard-extension.zip</code>. Double-click the downloaded file (or right-click → Extract All) to reveal the <code>extension/</code> folder containing <code>manifest.json</code>.
+          </p>
+          <div class="ext-screenshot-frame">
+            <img src="assets/step1-download.svg" alt="Step 1: Download mailguard-extension.zip and extract the extension folder" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="ext-step-card">
+          <div class="ext-step-top">
+            <span class="ext-step-num">STEP 02</span>
+            <span class="ext-step-tag">CHROME EXTENSIONS</span>
+          </div>
+          <h3 class="ext-step-title">Open chrome://extensions/ &amp; enable Developer mode</h3>
+          <p class="ext-step-desc">
+            Open a new Chrome tab, go to <code>chrome://extensions/</code>, and switch <strong>Developer mode</strong> to <strong>ON</strong> in the top-right corner.
+            <button type="button" class="btn-copy-inline" id="btn-copy-ext-url">Copy chrome://extensions/</button>
+          </p>
+          <div class="ext-screenshot-frame">
+            <img src="assets/step2-developer-mode.svg" alt="Step 2: Toggle Developer mode ON in the top-right corner of chrome://extensions/" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="ext-step-card">
+          <div class="ext-step-top">
+            <span class="ext-step-num">STEP 03</span>
+            <span class="ext-step-tag">LOAD UNPACKED</span>
+          </div>
+          <h3 class="ext-step-title">Click &ldquo;Load unpacked&rdquo; and select the folder</h3>
+          <p class="ext-step-desc">
+            Click <strong>Load unpacked</strong> in the top-left toolbar, navigate to your unzipped <code>extension/</code> folder, and click <strong>Select Folder</strong>. The TRACE-AI shield will immediately appear in your extensions list.
+          </p>
+          <div class="ext-screenshot-frame">
+            <img src="assets/step3-load-unpacked.svg" alt="Step 3: Click Load unpacked and select the extracted extension directory" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="ext-step-card">
+          <div class="ext-step-top">
+            <span class="ext-step-num">STEP 04</span>
+            <span class="ext-step-tag">LIVE IN GMAIL</span>
+          </div>
+          <h3 class="ext-step-title">Pin the shield &amp; open any email in Gmail</h3>
+          <p class="ext-step-desc">
+            Pin <strong>TRACE-AI</strong> from the Chrome puzzle icon, open <a href="https://mail.google.com" target="_blank" rel="noopener">mail.google.com</a>, and open any message. Click the left-edge <strong>TRACE-AI</strong> handle to view the live risk score, flagged tokens, and lookalike warnings.
+          </p>
+          <div class="ext-screenshot-frame">
+            <img src="assets/step4-gmail-live.svg" alt="Step 4: Live TRACE-AI companion dock scanning an email inside Gmail" loading="lazy">
+          </div>
+        </article>
+      </div>
+
+      <!-- Quick Demo Strip -->
+      <div class="swiss-card ext-demo-strip">
+        <div class="ext-demo-left">
+          <span class="section-label">Live Verification Tip</span>
+          <h3 class="ext-demo-title">Want to test it in Gmail right away?</h3>
+          <p class="ext-demo-desc">
+            Send yourself a test email containing urgency &amp; lookalike cues (for example: Subject <code>Urgent: Password Expires Today</code> and link <code>http://login.micros0ft-support.com/auth</code>), open it in Gmail, and watch the TRACE-AI dock flag the homoglyph substitution and threat tokens in real time.
+          </p>
+        </div>
+        <div class="ext-demo-actions">
+          <a href="mailguard-extension.zip" download="mailguard-extension.zip" class="btn-ext-download">
+            <span>Download .zip Again</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 02. ML EVALUATION LAB                                    -->
+    <!-- ======================================================== -->
+    <section class="tab-pane" id="pane-eval" role="tabpanel">
       <!-- Section Header Block -->
       <div class="section-header-block">
         <div>

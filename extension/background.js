@@ -26,7 +26,7 @@ if (chrome.contextMenus) {
   chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     if (info.menuItemId === "trace-ai-scan-selection" && info.selectionText) {
       // Analyze selected text
-      const result = await analyzeTextWithBackend(info.selectionText, 0.50, "http://localhost:8000");
+      const result = await analyzeTextWithBackend(info.selectionText, 0.50, "https://mailguard-v1.vercel.app");
       const title = result.is_threat ? "⚠️ TRACE-AI Phishing Warning!" : "✓ TRACE-AI: Authentic Content";
       const message = `Threat Probability: ${result.threat_probability.toFixed(1)}% (${result.classification})`;
 
@@ -40,7 +40,7 @@ if (chrome.contextMenus) {
       }
     } else if (info.menuItemId === "trace-ai-scan-link" && info.linkUrl) {
       const url = info.linkUrl;
-      const result = await checkDomainWithBackend(url, "http://localhost:8000");
+      const result = await checkDomainWithBackend(url, "https://mailguard-v1.vercel.app");
       const title = result.is_suspicious ? "⚠️ TRACE-AI Suspicious Domain!" : "✓ TRACE-AI: Safe Domain";
       const message = `${url.substring(0, 40)}... (Risk: ${result.risk_score}%)`;
 
@@ -67,7 +67,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 async function handleEmailAnalysis(req) {
-  const backendUrl = req.backendUrl || "http://localhost:8000";
+  const backendUrl = req.backendUrl || "https://mailguard-v1.vercel.app";
   const threshold = typeof req.threshold === "number" ? req.threshold : 0.50;
   const text = req.text || "";
   const links = req.links || [];

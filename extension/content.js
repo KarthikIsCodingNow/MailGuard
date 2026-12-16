@@ -6,7 +6,7 @@
 
 (function () {
   const COMPANION_DOCK_ID = "trace-ai-companion-dock";
-  const DEFAULT_BACKEND = "http://localhost:8000";
+  const DEFAULT_BACKEND = "https://mailguard-v1.vercel.app";
 
   let lastScannedEmailId = null;
   let isDockExpanded = false;

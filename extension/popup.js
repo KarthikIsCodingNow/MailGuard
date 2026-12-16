@@ -3,7 +3,7 @@
  * Manages ML inference, domain checks, tab switching, and backend telemetry.
  */
 
-const DEFAULT_BACKEND = "http://localhost:8000";
+const DEFAULT_BACKEND = "https://mailguard-v1.vercel.app";
 
 const SPECIMENS = {
   o365: "URGENT: Your Microsoft 365 password expires in 2 hours. Click here to verify your account immediately or access will be revoked.",

@@ -42,7 +42,7 @@ This extension brings the **TRACE-AI / MAILGUARD** Machine Learning and Threat D
      - **Webmail Tab**: One-click manual scan of the current tab.
      - **Quick ML Tab**: Instant text vectorization with specimens (*O365 Credential Harvest*, *CEO Wire Transfer*, *Safe Digest*).
      - **Lookalike Tab**: Homoglyph and typosquatting inspector.
-     - **Config Tab**: Set your backend URL (`http://localhost:8000`) and adjust the sensitivity threshold ($\tau$).
+     - **Config Tab**: Set your backend URL (`https://mailguard-v1.vercel.app` or `http://localhost:8000`) and adjust the sensitivity threshold ($\tau$).
 
 3. **Offline Heuristic Fallback**:
    - If your local backend server is temporarily stopped, the extension seamlessly switches to built-in client-side regex and homoglyph defense so you're always protected.

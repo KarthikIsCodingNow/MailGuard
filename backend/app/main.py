@@ -421,6 +421,24 @@ def serve_js():
     return FileResponse(str(FRONTEND_DIR / "app.js"))
 
 
+@app.get("/mailguard-extension.zip")
+def serve_extension_zip():
+    return FileResponse(
+        str(FRONTEND_DIR / "mailguard-extension.zip"),
+        media_type="application/zip",
+        filename="mailguard-extension.zip",
+    )
+
+
+@app.get("/assets/{file_path:path}")
+def serve_assets(file_path: str):
+    asset_path = (FRONTEND_DIR / "assets" / file_path).resolve()
+    assets_root = (FRONTEND_DIR / "assets").resolve()
+    if asset_path.is_file() and assets_root in asset_path.parents:
+        return FileResponse(str(asset_path))
+    return {"error": "Asset not found"}
+
+
 @app.get("/api/info")
 def api_info():
     return {
